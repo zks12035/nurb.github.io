@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Underwater Rover BUET</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================
+           BASIC RESET & LAYOUT
+        ========================== */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        /* =========================
+           FIXED LEFT SIDEBAR
+        ========================== */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a3a5f 0%, #2c5282 100%);
+            color: white;
+            z-index: 1000;
+            overflow-y: auto;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Logo/Title Section */
+        .sidebar-logo {
+            padding: 30px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .sidebar-logo h1 {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        .sidebar-logo .subtitle {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        /* Search Box */
+        .sidebar-search {
+            padding: 20px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 14px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Menu Sections */
+        .menu-section {
+            padding: 20px 0;
+        }
+
+        .section-title {
+            padding: 0 25px 15px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 0 25px 15px;
+        }
+
+        /* Menu Items */
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-item {
+            margin: 5px 15px;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .menu-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .menu-link.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: #63b3ed;
+            font-weight: 600;
+        }
+
+        .menu-link i {
+            margin-right: 15px;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* =========================
+           MAIN CONTENT AREA
+        ========================== */
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+            background-color: #f8f9fa;
+        }
+
+        /* Top Navigation Bar */
+        .top-navbar {
+            background: white;
+            padding: 0 30px;
+            height: 70px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .nav-title h2 {
+            margin: 0;
+            color: #2c5282;
+            font-weight: 600;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Page Content Container */
+        .page-container {
+            padding: 30px;
+        }
+
+        /* Page Content Box */
+        .page-content-box {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            min-height: calc(100vh - 140px);
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #4299e1;
+        }
+
+        .page-header h1 {
+            color: #2c5282;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .page-description {
+            color: #718096;
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-left: 4px solid #4299e1;
+            transition: transform 0.3s ease;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-card h3 {
+            color: #2c5282;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .content-card p {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        /* =========================
+           RESPONSIVE DESIGN
+        ========================== */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 250px;
+            }
+            
+            .main-content {
+                margin-left: 250px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                max-height: 70vh;
+                overflow-y: auto;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .page-container {
+                padding: 20px;
+            }
+            
+            .page-content-box {
+                padding: 25px;
+            }
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4299e1;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- =========================
+     LEFT SIDEBAR (FIXED)
+========================== -->
+<div class="sidebar">
+    <!-- Logo/Title -->
+    <div class="sidebar-logo">
+        <h1>NURB</h1>
+        <div class="subtitle">Underwater Rover BUET</div>
+    </div>
+    
+   <div class="sidebar-search">
+    <div class="d-flex align-items-center">
+        <i class="fas fa-search search-icon me-2"></i> <!-- Icon on left -->
+        <input type="text" class="search-input flex-grow-1" placeholder="Search menu..." id="menuSearch">
+    </div>
+</div>
+    
+    <!-- Main Navigation Menu -->
+    <div class="menu-section">
+        <div class="section-title">Main Navigation</div>
+        <ul class="menu-list">
+            <li class="menu-item">
+                <a href="#home" class="menu-link active" data-page="home">
+                    <i class="fas fa-home"></i> Home
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#robosub" class="menu-link" data-page="robosub">
+                    <i class="fas fa-water"></i> RoboSub
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#technical_papers" class="menu-link" data-page="technical_papers">
+                    <i class="fas fa-file-alt"></i> Technical Papers
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#sponsors" class="menu-link" data-page="sponsors">
+                    <i class="fas fa-handshake"></i> Sponsors
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#contact" class="menu-link" data-page="contact">
+                    <i class="fas fa-envelope"></i> Contact Us
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- Additional Information -->
+    <div class="menu-section">
+        <div class="section-title">Information</div>
+        <ul class="menu-list">
+            <li class="menu-item">
+                <a href="#achievements" class="menu-link" data-page="achievements">
+                    <i class="fas fa-trophy"></i> Our Achievements
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#team" class="menu-link" data-page="team">
+                    <i class="fas fa-users"></i> Our Team
+                </a>
+            </li>
+            <li class="menu-item">
+                <a href="#policy" class="menu-link" data-page="policy">
+                    <i class="fas fa-shield-alt"></i> Data Protection
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- =========================
+     MAIN CONTENT AREA
+========================== -->
+<div class="main-content">
+    <!-- Top Navigation Bar -->
+    <nav class="top-navbar">
+        <div class="nav-title">
+            <h2 id="pageTitle">Welcome to BUMSLEBE</h2>
+        </div>
+        <div class="nav-actions">
+            <span id="currentDate" class="text-muted"></span>
+        </div>
+    </nav>
+    
+    <!-- Page Content Container -->
+    <div class="page-container">
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Loading page content...</p>
+        </div>
+        
+        <!-- Dynamic Content Area -->
+        <div class="page-content-box" id="pageContent">
+            <!-- Content will be loaded here dynamically -->
+            <div class="page-header">
+                <h1>Welcome to BUMSLEBE</h1>
+                <p class="page-description">
+                    Underwater Rover Research Lab at BUET - Pioneering autonomous underwater vehicles 
+                    and robotics research since 2010.
+                </p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="content-card">
+                        <h3>Our Mission</h3>
+                        <p>To advance underwater robotics technology through innovative research, 
+                        development of autonomous systems, and training of future engineers.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="content-card">
+                        <h3>Latest Projects</h3>
+                        <p>Currently working on next-generation AUV systems with AI capabilities 
+                        for underwater exploration and research applications.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-card">
+                <h3>About Our Lab</h3>
+                <p>The BUET Underwater Robotics Lab (BUMSLEBE) specializes in the design, 
+                development, and testing of autonomous underwater vehicles (AUVs), 
+                autonomous surface vehicles (ASVs), and related robotic systems.</p>
+                <p>Our team consists of undergraduate and graduate students from various 
+                engineering disciplines, working together on cutting-edge research projects.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- =========================
+     JAVASCRIPT
+========================== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // =========================
+    // GLOBAL VARIABLES & INIT
+    // =========================
+    const pageContent = document.getElementById('pageContent');
+    const pageTitle = document.getElementById('pageTitle');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const currentDate = document.getElementById('currentDate');
+    const menuLinks = document.querySelectorAll('.menu-link');
+    const menuSearch = document.getElementById('menuSearch');
+    
+    // Page content storage (cache)
+    const pageCache = {};
+    
+    // Current active page
+    let currentPage = 'home';
+    
+    // =========================
+    // INITIALIZATION
+    // =========================
+    document.addEventListener('DOMContentLoaded', function() {
+        // Set current date
+        updateDate();
+        
+        // Load default page (home)
+        loadPage('home');
+        
+        // Setup menu click events
+        setupMenuEvents();
+        
+        // Setup search functionality
+        setupSearch();
+        
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', function(event) {
+            if (event.state && event.state.page) {
+                loadPage(event.state.page, false);
+            }
+        });
+        
+        console.log("Website initialized successfully");
+    });
+    
+    // =========================
+    // FUNCTIONS
+    // =========================
+    
+    // Update current date display
+    function updateDate() {
+        const now = new Date();
+        const options = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        };
+        currentDate.textContent = now.toLocaleDateString('en-US', options);
+    }
+    
+    // Setup menu click events
+    function setupMenuEvents() {
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const pageId = this.getAttribute('data-page');
+                if (pageId && pageId !== currentPage) {
+                    // Update URL hash for bookmarking
+                    window.location.hash = pageId;
+                    
+                    // Load the page
+                    loadPage(pageId);
+                    
+                    // Update browser history
+                    history.pushState({ page: pageId }, '', `#${pageId}`);
+                }
+            });
+        });
+    }
+    
+    // Setup search functionality
+    function setupSearch() {
+        menuSearch.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            menuLinks.forEach(link => {
+                const text = link.textContent.toLowerCase();
+                const listItem = link.parentElement;
+                
+                if (text.includes(searchTerm)) {
+                    listItem.style.display = 'block';
+                } else {
+                    listItem.style.display = 'none';
+                }
+            });
+        });
+    }
+    
+    // Load page content
+    async function loadPage(pageId, showLoading = true) {
+        // Show loading spinner
+        if (showLoading) {
+            pageContent.style.display = 'none';
+            loadingSpinner.style.display = 'block';
+        }
+        
+        try {
+            // Check cache first
+            if (pageCache[pageId]) {
+                // Use cached content
+                displayPage(pageId, pageCache[pageId]);
+                
+                if (showLoading) {
+                    setTimeout(() => {
+                        pageContent.style.display = 'block';
+                        loadingSpinner.style.display = 'none';
+                    }, 300); // Small delay for smooth transition
+                }
+            } else {
+                // Fetch page content
+                const response = await fetch(`pages/${pageId}.html`);
+                
+                if (!response.ok) {
+                    throw new Error(`Page not found: ${pageId}`);
+                }
+                
+                const content = await response.text();
+                
+                // Cache the content
+                pageCache[pageId] = content;
+                
+                // Display the page
+                displayPage(pageId, content);
+                
+                if (showLoading) {
+                    setTimeout(() => {
+                        pageContent.style.display = 'block';
+                        loadingSpinner.style.display = 'none';
+                    }, 300);
+                }
+            }
+            
+            // Update active menu item
+            updateActiveMenu(pageId);
+            
+            // Update current page
+            currentPage = pageId;
+            
+        } catch (error) {
+            console.error('Error loading page:', error);
+            
+            // Show error message
+            pageContent.innerHTML = `
+                <div class="page-header">
+                    <h1>Error Loading Page</h1>
+                </div>
+                <div class="content-card">
+                    <h3>Page Not Found</h3>
+                    <p>Sorry, the page you requested could not be loaded.</p>
+                    <p>Error: ${error.message}</p>
+                    <button class="btn btn-primary" onclick="loadPage('home')">
+                        Return to Home
+                    </button>
+                </div>
+            `;
+            pageContent.style.display = 'block';
+            loadingSpinner.style.display = 'none';
+            
+            // Set default title
+            pageTitle.textContent = 'Error - BUMSLEBE';
+        }
+    }
+    
+    // Display page content
+    function displayPage(pageId, content) {
+        pageContent.innerHTML = content;
+        
+        // Update page title based on content
+        const pageHeader = pageContent.querySelector('.page-header h1');
+        if (pageHeader) {
+            pageTitle.textContent = pageHeader.textContent + ' - BUMSLEBE';
+        }
+        
+        // Add page-specific scripts if needed
+        addPageScripts(pageId);
+    }
+    
+    // Update active menu item
+    function updateActiveMenu(pageId) {
+        menuLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('data-page') === pageId) {
+                link.classList.add('active');
+            }
+        });
+    }
+    
+    // Add page-specific scripts - REMOVED UNUSED CASES
+    function addPageScripts(pageId) {
+        // You can add page-specific JavaScript here
+        switch(pageId) {
+            case 'robosub':
+                // Initialize RoboSub page components
+                console.log('RoboSub page loaded');
+                break;
+            case 'technical_papers':
+                // Initialize Technical Papers page components
+                console.log('Technical Papers page loaded');
+                break;
+            // Add more cases for other pages as needed
+        }
+    }
+    
+    // =========================
+    // PUBLIC FUNCTIONS
+    // (Can be called from page content)
+    // =========================
+    window.navigateToPage = function(pageId) {
+        loadPage(pageId);
+        window.location.hash = pageId;
+        history.pushState({ page: pageId }, '', `#${pageId}`);
+    };
+    
+    window.showAlert = function(message) {
+        alert(message);
+    };
+</script>
+
+</body>
+</html>
